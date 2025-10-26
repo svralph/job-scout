@@ -1,0 +1,41 @@
+# Job Scout Configuration
+target_roles:
+  - "[Title goes here e.g. Senior Product Manager, Firmware Engineer, etc.]"
+  - "[Alt Title]"
+  - "[Alt Title]"
+
+target_locations:
+  - "[name of location e.g. San Francisco, CA]"
+  - "[name of location e.g. New York, NY]"
+  - "[name of location e.g. Seattle, WA]"
+  - "[name of location e.g. Remote]"
+
+# ATS sources now handled via web search scraper
+# Individual API scrapers removed due to outdated endpoints
+
+airtable:
+  api_key: "YOUR_AIRTABLE_API_KEY"  # Get from https://airtable.com/create/tokens
+  base_id: "YOUR_AIRTABLE_BASE_ID"  # Found in your base URL
+  table_name: "Extract"             # Your table name in Airtable
+
+output:
+  format: "airtable"
+  include_company_industry: true
+  include_days_ago: true
+
+search_settings:
+  max_results_per_source: 50
+  delay_between_requests: 1  # seconds
+  timeout: 30  # seconds
+
+# LLM integration removed - using improved heuristics only
+
+web_search:
+  provider: "serpapi"
+  api_key: "YOUR_SERPAPI_KEY"  # Get from https://serpapi.com/
+  sites:
+    - "lever.co"
+    - "greenhouse.io"
+    - "ashbyhq.com"
+    - "myworkdayjobs.com"
+    - "dover.com"
